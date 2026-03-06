@@ -24,5 +24,7 @@ class StressTest extends Simulation {
         .get("/devops-project-tomer-dahan/index.jsp?userInput=Test")
     )
 
-	setUp(scn.inject(rampUsersPerSec(5).to(4000).maxDuration(3.minutes))).protocols(httpProtocol)
+	setUp(
+	  scn.inject(rampUsersPerSec(5).to(4000).during(3.minutes))
+	).protocols(httpProtocol).maxDuration(3.minutes)
 }
